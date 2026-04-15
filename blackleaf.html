@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackleaf Construction & Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:     #0a0a0a;
+  --dark:      #111111;
+  --dark2:     #181818;
+  --dark3:     #222222;
+  --card:      #161616;
+  --white:     #ffffff;
+  --muted:     #777777;
+  --muted2:    #444444;
+  --accent:    #c8a96e;
+  --accent2:   #e8c97e;
+  --green:     #5abf8a;
+  --border:    rgba(255,255,255,0.07);
+  --border2:   rgba(255,255,255,0.13);
+  --shadow:    0 8px 40px rgba(0,0,0,0.5);
+  --font-d:    'Barlow Condensed', sans-serif;
+  --font-b:    'Barlow', sans-serif;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font-family: var(--font-b); line-height: 1.6; overflow-x: hidden; }
+
+/* ── DRAWER ── */
+.overlay {
+  position: fixed; inset: 0; z-index: 1200;
+  background: rgba(0,0,0,0.72);
+  backdrop-filter: blur(5px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+
+.drawer {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 298px;
+  z-index: 1300;
+  background: var(--dark2);
+  border-right: 1px solid var(--border2);
+  display: flex; flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.38s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 12px 0 48px rgba(0,0,0,0.55);
+}
+.drawer.open { transform: translateX(0); }
+
+.drawer-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 26px 24px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.d-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); }
+.d-logo-icon {
+  width: 30px; height: 30px;
+  background: var(--white);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+.d-logo span { font-family: var(--font-d); font-weight: 800; font-size: 0.98rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
+.d-close {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+.d-close:hover { background: var(--dark3); color: var(--white); }
+
+.d-profile {
+  margin: 20px 20px 8px;
+  display: flex; align-items: center; gap: 12px;
+  background: var(--dark3); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 14px 16px;
+}
+.d-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  overflow: hidden; flex-shrink: 0;
+  border: 2px solid var(--accent);
+  background: var(--dark3);
+}
+.d-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.d-profile-info p { font-size: 0.82rem; font-weight: 600; }
+.d-profile-info span { font-size: 0.7rem; color: var(--accent); }
+
+.d-nav { flex: 1; padding: 8px 12px; list-style: none; overflow-y: auto; }
+.d-nav a {
+  display: flex; align-items: center; gap: 13px;
+  padding: 12px 13px;
+  text-decoration: none; color: var(--muted);
+  font-size: 0.87rem; font-weight: 500;
+  border-radius: var(--r-sm);
+  transition: background 0.18s, color 0.18s;
+  letter-spacing: 0.02em;
+}
+.d-nav a:hover, .d-nav a.act { background: rgba(255,255,255,0.05); color: var(--white); }
+.d-nav a.act { color: var(--accent); }
+.d-nav a svg { flex-shrink: 0; opacity: 0.55; transition: opacity 0.18s; }
+.d-nav a:hover svg, .d-nav a.act svg { opacity: 1; }
+
+.d-sep { height: 1px; background: var(--border); margin: 6px 12px; }
+
+.d-footer { padding: 16px 20px 24px; }
+.d-footer a {
+  display: block; background: var(--white); color: var(--black);
+  text-align: center; padding: 13px; border-radius: var(--r-lg);
+  font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none; transition: background 0.2s;
+}
+.d-footer a:hover { background: var(--accent); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 44px;
+  background: rgba(10,10,10,0.93); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-l { display: flex; align-items: center; gap: 14px; }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 8px 6px;
+}
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; }
+
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); }
+.nav-logo-icon { width: 30px; height: 30px; background: var(--white); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+.nav-logo span { font-family: var(--font-d); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
+.nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--muted);
+  font-size: 0.73rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 7px 14px; border-radius: 100px;
+  transition: background 0.18s, color 0.18s;
+}
+.nav-links a:hover { background: rgba(255,255,255,0.06); color: var(--white); }
+.nav-links a.act { background: var(--white); color: var(--black); font-weight: 700; }
+
+.nav-r { display: flex; align-items: center; gap: 8px; }
+.nav-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); text-decoration: none;
+  position: relative; transition: background 0.18s, color 0.18s;
+}
+.nav-icon:hover { background: var(--dark3); color: var(--white); }
+.nav-badge {
+  position: absolute; top: -3px; right: -3px;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--black);
+  font-size: 0.52rem; font-weight: 700; color: var(--black);
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-cta {
+  background: var(--white); color: var(--black);
+  padding: 8px 20px; border-radius: 100px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--accent); }
+
+/* ── SHARED ── */
+section { padding: 100px 60px; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.63rem; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 12px;
+}
+.eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+
+.sec-title { font-family: var(--font-d); font-weight: 900; font-size: clamp(2.2rem,3.5vw,3.4rem); line-height: 1.02; text-transform: uppercase; }
+.sec-lead { color: var(--muted); font-size: 0.9rem; line-height: 1.75; max-width: 460px; margin-top: 12px; }
+
+/* Pill chips */
+.chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chip {
+  padding: 7px 17px; border-radius: 100px;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  border: 1px solid var(--border2); background: rgba(255,255,255,0.05);
+  color: var(--muted); cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.chip:hover { background: var(--dark3); color: var(--white); }
+.chip.on { background: var(--white); color: var(--black); border-color: var(--white); font-weight: 700; }
+
+/* Blob icon frames */
+.blob {
+  width: 56px; height: 56px; margin-bottom: 22px;
+  border-radius: 42% 58% 52% 48% / 48% 42% 58% 52%;
+  background: var(--dark3); border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+}
+.blob svg { opacity: 0.75; }
+
+/* Status pill */
+.s-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 4px 11px; border-radius: 100px; border: 1px solid;
+}
+.s-pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.s-pill.g { border-color: var(--accent); color: var(--accent); }
+.s-pill.m { border-color: var(--muted2); color: var(--muted); }
+.s-pill.l { border-color: var(--green); color: var(--green); }
+
+/* Arrow link */
+.al {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--white); text-decoration: none;
+  transition: gap 0.2s, color 0.2s;
+}
+.al:hover { gap: 14px; color: var(--accent); }
+
+/* Btn */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; border-radius: 100px;
+  font-family: var(--font-b); font-size: 0.73rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background 0.22s, transform 0.15s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-w { background: var(--white); color: var(--black); }
+.btn-w:hover { background: var(--accent); }
+.btn-o { background: transparent; border: 1px solid var(--border2); color: var(--white); }
+.btn-o:hover { background: rgba(255,255,255,0.06); }
+.btn-a { background: var(--accent); color: var(--black); }
+.btn-a:hover { background: var(--accent2); }
+
+/* Reveal */
+.rv { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.rv.in { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+
+/* ── HERO ── */
+#home {
+  min-height: 100vh;
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 64px 60px 76px; padding-top: 64px; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.65) 52%, rgba(0,0,0,0.97) 100%),
+    url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800&q=80') center/cover no-repeat;
+}
+.hero-label {
+  position: relative; z-index: 2; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.67rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+}
+.hero-label::before { content: ''; width: 32px; height: 1px; background: var(--muted); }
+
+.hero-h1 {
+  position: relative; z-index: 2;
+  font-family: var(--font-d); font-weight: 900;
+  font-size: clamp(3.2rem, 6.5vw, 5.8rem);
+  line-height: 0.97; margin-bottom: 30px;
+}
+.hero-h1 em { font-style: normal; color: var(--accent); }
+
+.hero-chips-row {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.hero-actions {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+
+.hero-stat {
+  position: absolute; right: 60px; bottom: 76px; z-index: 2;
+  background: rgba(16,16,16,0.88); border: 1px solid var(--border2);
+  border-radius: var(--r-xl); backdrop-filter: blur(12px);
+  padding: 26px 28px; min-width: 210px; box-shadow: var(--shadow);
+}
+.hero-stat-n { font-family: var(--font-d); font-weight: 900; font-size: 3.4rem; line-height: 1; margin-bottom: 4px; }
+.hero-stat-l { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.hero-stat p { font-size: 0.79rem; color: var(--muted); line-height: 1.5; }
+.green-dot {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 14px; font-size: 0.6rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--green);
+}
+.green-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+
+/* ── FOUNDATIONS ── */
+#foundations { background: var(--dark); }
+.found-top { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; margin-bottom: 44px; }
+.found-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+
+.found-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 34px 28px 28px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.found-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.found-card h3 { font-family: var(--font-d); font-weight: 700; font-size: 1.08rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.found-card p { color: var(--muted); font-size: 0.84rem; line-height: 1.65; margin-bottom: 26px; }
+
+/* ── SERVICES ── */
+#services { background: var(--black); }
+.svc-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; }
+.svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+
+.svc-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.svc-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.svc-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; filter: brightness(0.55) grayscale(20%); transition: filter 0.3s; }
+.svc-card:hover .svc-img { filter: brightness(0.45); }
+.svc-body { padding: 20px 22px 24px; }
+.svc-tag { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 6px; }
+.svc-card h3 { font-family: var(--font-d); font-weight: 800; font-size: 1.22rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 10px; }
+.svc-card p { color: var(--muted); font-size: 0.82rem; line-height: 1.6; margin-bottom: 20px; }
+.svc-foot { display: flex; align-items: center; justify-content: space-between; }
+.rating { display: flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 600; }
+.rating span { color: var(--muted); font-size: 0.72rem; font-weight: 400; }
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--white); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.icon-btn:hover { background: var(--accent); }
+
+/* ── TECHNICAL ── */
+#technical { background: var(--dark); }
+.tech-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; }
+.tech-img-wrap { position: relative; }
+.tech-main-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl); overflow: hidden; position: relative; }
+.tech-main-card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; filter: grayscale(25%) brightness(0.68); }
+.tech-main-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 30px 26px 26px;
+  background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, transparent 100%);
+}
+.tech-main-info h4 { font-family: var(--font-d); font-weight: 800; font-size: 1.2rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+.tech-main-info span { font-size: 0.7rem; color: var(--muted); }
+
+.tech-float-badge {
+  position: absolute; top: 15px; right: 15px;
+  background: rgba(10,10,10,0.82); border: 1px solid var(--border2);
+  border-radius: 100px; padding: 4px 12px;
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em;
+  backdrop-filter: blur(6px);
+}
+.tech-mini-card {
+  position: absolute; bottom: -18px; left: -16px;
+  background: var(--dark2); border: 1px solid var(--border2);
+  border-radius: var(--r-md); padding: 14px 18px;
+  box-shadow: var(--shadow); min-width: 170px; z-index: 2;
+}
+.tech-mini-card strong { display: block; font-family: var(--font-d); font-weight: 900; font-size: 1.6rem; line-height: 1; margin-bottom: 3px; }
+.tech-mini-card span { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+.tech-right { padding-top: 6px; }
+.tech-items { margin-top: 32px; }
+.tech-item { display: flex; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.tech-item:first-child { border-top: 1px solid var(--border); }
+.tech-n { font-family: var(--font-d); font-weight: 700; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; padding-top: 3px; min-width: 26px; }
+.tech-item h4 { font-family: var(--font-d); font-weight: 700; font-size: 0.98rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 5px; }
+.tech-item p { color: var(--muted); font-size: 0.84rem; line-height: 1.6; }
+
+/* ── PROJECTS ── */
+#projects { background: var(--black); }
+.proj-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; }
+.proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 36px; }
+
+.proj-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden; position: relative;
+  transition: border-color 0.25s, transform 0.25s; cursor: pointer;
+}
+.proj-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.proj-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; filter: grayscale(35%) brightness(0.6); transition: filter 0.4s, transform 0.5s; }
+.proj-card:hover img { filter: grayscale(10%) brightness(0.5); transform: scale(1.03); }
+
+.proj-type {
+  position: absolute; top: 14px; left: 14px;
+  background: rgba(10,10,10,0.8); border: 1px solid var(--border2);
+  border-radius: 100px; padding: 4px 13px;
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  backdrop-filter: blur(5px);
+}
+.proj-body { padding: 20px 22px 24px; }
+.proj-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.proj-status { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 5px; }
+.proj-status::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 5px var(--accent); }
+.proj-loc { font-size: 0.62rem; color: var(--muted); }
+.proj-card h3 { font-family: var(--font-d); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 7px; }
+.proj-card p { color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
+
+.stats-row {
+  background: var(--dark); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 32px 40px;
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
+}
+.stats-text h3 { font-family: var(--font-d); font-weight: 800; font-size: 1.35rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 10px; }
+.stats-text p { color: var(--muted); font-size: 0.84rem; line-height: 1.65; }
+.stats-nums { display: grid; grid-template-columns: repeat(4,1fr); text-align: center; }
+.snum { padding: 0 14px; border-right: 1px solid var(--border); }
+.snum:last-child { border-right: none; }
+.snum strong { display: block; font-family: var(--font-d); font-weight: 900; font-size: 2rem; line-height: 1; margin-bottom: 3px; }
+.snum span { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+/* ── COMMUNITY ── */
+#community { background: var(--dark2); }
+.comm-split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-bottom: 48px; }
+
+.init-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 34px;
+}
+.init-card h3 { font-family: var(--font-d); font-weight: 800; font-size: 1.18rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.init-card p { color: var(--muted); font-size: 0.84rem; line-height: 1.65; margin-bottom: 26px; }
+.init-big { font-family: var(--font-d); font-weight: 900; font-size: 3.2rem; color: var(--accent); line-height: 1; }
+.init-lbl { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 4px; margin-bottom: 22px; }
+.init-list { list-style: none; }
+.init-list li { padding: 13px 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: auto 1fr; gap: 13px; }
+.init-list li strong { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); padding-top: 3px; }
+.init-list li span { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+.comm-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 36px; }
+.comm-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 26px 24px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.comm-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.comm-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.comm-card h4 { font-family: var(--font-d); font-weight: 700; font-size: 1.02rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 9px; }
+.comm-card p { color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
+
+.partner-bar {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 40px 44px;
+  display: flex; align-items: center; justify-content: space-between; gap: 36px;
+}
+.partner-bar h3 { font-family: var(--font-d); font-weight: 800; font-size: 1.35rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
+.partner-bar p { color: var(--muted); font-size: 0.84rem; max-width: 480px; }
+
+/* ── CONTACT ── */
+#contact { background: var(--black); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 66px; }
+.c-left h2 { font-family: var(--font-d); font-weight: 900; font-size: clamp(2.2rem,3.5vw,3.2rem); line-height: 1.02; text-transform: uppercase; margin-bottom: 18px; }
+.c-left p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 34px; }
+.c-details { list-style: none; }
+.c-details li { display: flex; gap: 16px; align-items: flex-start; padding: 13px 0; border-bottom: 1px solid var(--border); }
+.c-lbl { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); min-width: 68px; padding-top: 2px; }
+.c-val { font-size: 0.86rem; }
+
+.c-form { background: var(--dark); border: 1px solid var(--border); border-radius: var(--r-xl); padding: 38px; }
+.c-form-title { font-family: var(--font-d); font-weight: 700; font-size: 1.08rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 26px; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.f-g { margin-bottom: 14px; }
+.f-g label { display: block; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+.f-g input, .f-g select, .f-g textarea {
+  width: 100%; background: var(--dark2); border: 1px solid var(--border);
+  color: var(--white); padding: 11px 14px; border-radius: var(--r-sm);
+  font-family: var(--font-b); font-size: 0.86rem; outline: none; appearance: none;
+  transition: border-color 0.2s;
+}
+.f-g input:focus, .f-g select:focus, .f-g textarea:focus { border-color: rgba(255,255,255,0.22); }
+.f-g input::placeholder, .f-g textarea::placeholder { color: var(--muted2); }
+.f-g textarea { height: 92px; resize: vertical; }
+
+/* ── CTA BAND ── */
+.cta-band {
+  background: var(--white); color: var(--black);
+  padding: 76px 60px;
+  display: flex; align-items: center; justify-content: space-between; gap: 36px;
+}
+.cta-band h2 { font-family: var(--font-d); font-weight: 900; font-size: clamp(2rem,3vw,2.8rem); line-height: 1.02; text-transform: uppercase; max-width: 480px; }
+
+/* ── FOOTER ── */
+footer { background: var(--dark); border-top: 1px solid var(--border); padding: 60px 60px 34px; }
+.ft-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 52px; margin-bottom: 48px; }
+.ft-brand p { color: var(--muted); font-size: 0.82rem; line-height: 1.7; margin-top: 14px; max-width: 215px; }
+.ft-col h5 { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted2); margin-bottom: 16px; }
+.ft-col ul { list-style: none; }
+.ft-col li { margin-bottom: 9px; }
+.ft-col a { text-decoration: none; color: rgba(255,255,255,0.48); font-size: 0.82rem; transition: color 0.2s; }
+.ft-col a:hover { color: var(--white); }
+.ft-btm { border-top: 1px solid var(--border); padding-top: 22px; display: flex; align-items: center; justify-content: space-between; }
+.ft-btm p { color: var(--muted); font-size: 0.7rem; }
+.ft-btm span { font-size: 0.63rem; color: #333; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  nav { padding: 0 18px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 68px 22px; }
+  #home { padding: 84px 22px 64px; }
+  .hero-stat { display: none; }
+  .hero-h1 { font-size: clamp(2.8rem,10vw,4.2rem); }
+  .found-top, .found-grid, .svc-grid, .tech-grid, .proj-grid,
+  .comm-split, .comm-grid, .contact-grid, .ft-grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr; }
+  .stats-nums { grid-template-columns: repeat(2,1fr); gap: 16px; }
+  .snum { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+  .snum:last-child { border-bottom: none; }
+  .cta-band { flex-direction: column; align-items: flex-start; padding: 52px 22px; }
+  .partner-bar { flex-direction: column; align-items: flex-start; padding: 28px 26px; }
+  .svc-head, .proj-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .f-row { grid-template-columns: 1fr; }
+  .tech-mini-card { bottom: -14px; left: 0; }
+}
+@media (max-width: 520px) {
+  .nav-r .nav-cta { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- DRAWER -->
+<aside class="drawer" id="drawer" role="dialog" aria-label="Navigation">
+  <div class="drawer-head">
+    <a href="#home" class="d-logo dlink">
+      <div class="d-logo-icon"></div>
+      <span>Blackleaf</span>
+    </a>
+    <button class="d-close" id="dClose" aria-label="Close">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 1L11 11M11 1L1 11" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="d-profile">
+    <div class="d-avatar">
+      <img src="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?w=100&q=80" alt="">
+    </div>
+    <div class="d-profile-info">
+      <p>Thabomo Kgopha</p>
+      <span>Project Director</span>
+    </div>
+  </div>
+
+  <ul class="d-nav">
+    <li><a href="#home" class="dlink act">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M1.5 6L7.5 1.5L13.5 6V13.5H9.5V9.5H5.5V13.5H1.5V6Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Home</a></li>
+    <li><a href="#services" class="dlink">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="1.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="8.5" y="1.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="1.5" y="8.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="8.5" y="8.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/></svg>Services</a></li>
+    <li><a href="#projects" class="dlink">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 13V5.5L7.5 1.5L13 5.5V13H9V9H6V13H2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Projects</a></li>
+    <li><a href="#technical" class="dlink">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M7.5 1.5V3.5M7.5 11.5V13.5M1.5 7.5H3.5M11.5 7.5H13.5M3.1 3.1L4.5 4.5M10.5 10.5L11.9 11.9M3.1 11.9L4.5 10.5M10.5 4.5L11.9 3.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Technical</a></li>
+    <div class="d-sep"></div>
+    <li><a href="#community" class="dlink">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="5.5" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.3"/><circle cx="10.5" cy="5.5" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M1 13.5c0-2.2 2-4 4.5-4s4.5 1.8 4.5 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M10.5 9.5c1.7.3 3 1.6 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Community</a></li>
+    <li><a href="#contact" class="dlink">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><rect x="1.5" y="3.5" width="12" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 5.5L7.5 9L13.5 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Contact</a></li>
+  </ul>
+
+  <div class="d-footer">
+    <a href="#contact" class="dlink">Get a Quote</a>
+  </div>
+</aside>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-l">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon"></div>
+      <span>Blackleaf</span>
+    </a>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#home" class="npill act">Home</a></li>
+    <li><a href="#services" class="npill">Services</a></li>
+    <li><a href="#projects" class="npill">Projects</a></li>
+    <li><a href="#community" class="npill">Community</a></li>
+    <li><a href="#contact" class="npill">Contact</a></li>
+  </ul>
+
+  <div class="nav-r">
+    <a href="#projects" class="nav-icon" aria-label="Search">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 9.5L12.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </a>
+    <a href="#contact" class="nav-icon" aria-label="Notifications">
+      <svg width="13" height="14" viewBox="0 0 13 14" fill="none"><path d="M6.5 1C4.3 1 2.5 2.8 2.5 5V9L1 10.5H12L10.5 9V5C10.5 2.8 8.7 1 6.5 1Z" stroke="currentColor" stroke-width="1.4"/><path d="M5 10.5C5 11.3 5.7 12 6.5 12C7.3 12 8 11.3 8 10.5" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span class="nav-badge">1</span>
+    </a>
+    <a href="#contact" class="nav-cta">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+
+  <div class="hero-label rv">Industrial Precision · Since 2023</div>
+
+  <h1 class="hero-h1 rv d1">
+    Your Reliable,<br><em>Innovative,</em><br>Safety-First<br>Partner.
+  </h1>
+
+  <div class="hero-chips-row rv d2">
+    <div class="chip on">All</div>
+    <div class="chip">Commercial</div>
+    <div class="chip">Industrial</div>
+    <div class="chip">Infrastructure</div>
+  </div>
+
+  <div class="hero-actions rv d3">
+    <a href="#contact" class="btn btn-w">Start Your Project</a>
+    <a href="#projects" class="btn btn-o">
+      Explore Portfolio
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-stat rv d3">
+    <div class="hero-stat-n">142+</div>
+    <div class="hero-stat-l">Projects Delivered</div>
+    <p>Engineering excellence across commercial, industrial and infrastructure sectors.</p>
+    <div class="green-dot">9 Active Sites</div>
+  </div>
+</section>
+
+<!-- FOUNDATIONS -->
+<section id="foundations">
+  <div class="found-top">
+    <div class="rv">
+      <div class="eyebrow">Our Foundations</div>
+      <h2 class="sec-title">Uncompromising<br>Standards</h2>
+    </div>
+    <div class="rv d1">
+      <p class="sec-lead">We build on a bedrock of uncompromising standards, ensuring every structure is a testament to safety and engineering integrity.</p>
+      <span style="display:inline-block;margin-top:18px;font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:5px 15px;border-radius:100px;">Est. 2023</span>
+    </div>
+  </div>
+  <div class="found-grid">
+    <div class="found-card rv">
+      <div class="blob"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="white" stroke-width="1.4"/><path d="M8 12L11 15L16 9" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <h3>Safety-First Culture</h3>
+      <p>Zero-harm policy embedded in every workflow. Our rigorous site management ensures every team member returns home safely.</p>
+      <a href="#contact" class="al">Compliance Protocols <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 6H10.5M10.5 6L7 2.5M10.5 6L7 9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>
+    </div>
+    <div class="found-card rv d1">
+      <div class="blob" style="border-radius:58% 42% 38% 62% / 62% 48% 52% 38%;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="white" stroke-width="1.4"/><path d="M8 12H16M12 8V16" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <h3>Regulatory Precision</h3>
+      <p>Fully compliant with ISO standards and local construction regulations. We navigate complexity so you don't have to.</p>
+      <a href="#contact" class="al">View Certifications <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 6H10.5M10.5 6L7 2.5M10.5 6L7 9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>
+    </div>
+    <div class="found-card rv d2">
+      <div class="blob" style="border-radius:48% 52% 62% 38% / 38% 62% 38% 62%;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="white" stroke-width="1.4"/><circle cx="12" cy="12" r="3" stroke="white" stroke-width="1.4"/></svg></div>
+      <h3>Diverse Expertise</h3>
+      <p>From heavy industrial plants to premium commercial hubs, our multidisciplinary team handles the scale of your ambition.</p>
+      <a href="#services" class="al">Our Capabilities <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 6H10.5M10.5 6L7 2.5M10.5 6L7 9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="svc-head rv">
+    <div>
+      <div class="eyebrow">Engineering Excellence</div>
+      <h2 class="sec-title">Built for Precision.</h2>
+    </div>
+    <div class="chips">
+      <div class="chip on">All</div>
+      <div class="chip">Civil</div>
+      <div class="chip">Masonry</div>
+      <div class="chip">Management</div>
+    </div>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card rv">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" class="svc-img" alt="">
+      <div class="svc-body">
+        <span class="svc-tag">01 — Civil Infrastructure</span>
+        <h3>Street Work</h3>
+        <p>Heavy-duty paving, asphalt surfacing, and civil infrastructure designed to withstand high-traffic industrial loads.</p>
+        <div class="svc-foot">
+          <div class="rating"><svg width="12" height="12" viewBox="0 0 12 12" fill="var(--accent)"><path d="M6 1L7.5 4H11L8.5 6.5L9.5 10L6 7.5L2.5 10L3.5 6.5L1 4H4.5L6 1Z"/></svg>4.9 <span>(142 projects)</span></div>
+          <a href="#contact"><button class="icon-btn"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="black" stroke-width="1.5" stroke-linecap="round"/></svg></button></a>
+        </div>
+      </div>
+    </div>
+    <div class="svc-card rv d1">
+      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80" class="svc-img" alt="">
+      <div class="svc-body">
+        <span class="svc-tag">02 — Masonry</span>
+        <h3>Brick Work</h3>
+        <p>Architectural masonry and structural bricklaying executed by master craftsmen for lasting aesthetic and structural value.</p>
+        <div class="svc-foot">
+          <div class="rating"><svg width="12" height="12" viewBox="0 0 12 12" fill="var(--accent)"><path d="M6 1L7.5 4H11L8.5 6.5L9.5 10L6 7.5L2.5 10L3.5 6.5L1 4H4.5L6 1Z"/></svg>4.8 <span>(89 projects)</span></div>
+          <a href="#contact"><button class="icon-btn"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="black" stroke-width="1.5" stroke-linecap="round"/></svg></button></a>
+        </div>
+      </div>
+    </div>
+    <div class="svc-card rv d2">
+      <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80" class="svc-img" alt="">
+      <div class="svc-body">
+        <span class="svc-tag">03 — Project Management</span>
+        <h3>General Construction</h3>
+        <p>Full-spectrum project management and turnkey solutions leveraging our vetted network of specialized subcontractors.</p>
+        <div class="svc-foot">
+          <div class="rating"><svg width="12" height="12" viewBox="0 0 12 12" fill="var(--accent)"><path d="M6 1L7.5 4H11L8.5 6.5L9.5 10L6 7.5L2.5 10L3.5 6.5L1 4H4.5L6 1Z"/></svg>5.0 <span>(67 projects)</span></div>
+          <a href="#contact"><button class="icon-btn"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="black" stroke-width="1.5" stroke-linecap="round"/></svg></button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL EDGE -->
+<section id="technical">
+  <div class="tech-grid">
+    <div class="tech-img-wrap rv">
+      <div class="tech-main-card">
+        <img src="https://images.unsplash.com/photo-1565008576549-57569a49f95b?w=700&q=80" alt="Steel framework">
+        <div class="tech-main-info">
+          <h4>Lead Engineer on Site</h4>
+          <span>Meticulous Craftsmanship Guaranteed</span>
+        </div>
+        <div class="tech-float-badge">100% Safety Rating</div>
+      </div>
+      <div class="tech-mini-card">
+        <strong>150+</strong>
+        <span>On-site Technicians</span>
+      </div>
+    </div>
+    <div class="tech-right rv d1">
+      <div class="eyebrow">Technical Edge</div>
+      <h2 class="sec-title">Innovation in Every Structural Joint</h2>
+      <p class="sec-lead">We leverage cutting-edge materials and precision engineering to build structures that stand the test of time and environmental stress.</p>
+      <div class="tech-items">
+        <div class="tech-item"><span class="tech-n">01</span><div><h4>Precision Steel Framework</h4><p>Computer-aided fabrication for sub-millimeter accuracy on site.</p></div></div>
+        <div class="tech-item"><span class="tech-n">02</span><div><h4>High-Performance Reinforced Concrete</h4><p>Custom mix designs optimized for durability and load-bearing capacity.</p></div></div>
+        <div class="tech-item"><span class="tech-n">03</span><div><h4>Sustainable Material Logistics</h4><p>Optimized supply chains to reduce carbon footprint without compromising strength.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="proj-head rv">
+    <div>
+      <div class="eyebrow">Active Sites & Completed Works</div>
+      <h2 class="sec-title">Project Portfolio</h2>
+    </div>
+    <div class="chips">
+      <div class="chip on">All</div>
+      <div class="chip">Industrial</div>
+      <div class="chip">Commercial</div>
+    </div>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card rv">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="">
+      <div class="proj-type">Industrial</div>
+      <div class="proj-body">
+        <div class="proj-meta">
+          <span class="proj-status">Completed</span>
+          <span class="proj-loc">· Cape Town, 2024</span>
+        </div>
+        <h3>Harbor Link Roadway</h3>
+        <p>Comprehensive street work expansion utilizing heavy-grade aggregates for logistical endurance.</p>
+      </div>
+    </div>
+    <div class="proj-card rv d1">
+      <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80" alt="">
+      <div class="proj-type">Commercial</div>
+      <div class="proj-body">
+        <div class="proj-meta">
+          <span class="proj-status">Completed</span>
+          <span class="proj-loc">· Pretoria, 2023</span>
+        </div>
+        <h3>Apex Corporate Plaza</h3>
+        <p>High-spec brick work and external facade for a 12,000sqm commercial development.</p>
+      </div>
+    </div>
+  </div>
+  <div class="stats-row rv">
+    <div class="stats-text">
+      <h3>Integrated Project Delivery</h3>
+      <p>Our strength lies in our skilled workforce and elite vetted network of subcontractors — orchestrating complex engineering feats through synchronized expertise.</p>
+    </div>
+    <div class="stats-nums">
+      <div class="snum"><strong>150+</strong><span>Technicians</span></div>
+      <div class="snum"><strong>45</strong><span>Subcontractors</span></div>
+      <div class="snum"><strong>100%</strong><span>Safety Rating</span></div>
+      <div class="snum"><strong>09</strong><span>Active Sites</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="comm-split">
+    <div class="rv">
+      <div class="eyebrow">Impact Report 2024</div>
+      <h2 class="sec-title">Building More Than Structures.</h2>
+      <p class="sec-lead" style="margin-bottom:30px;">At Blackleaf, we believe the strength of a building is measured by the community it supports. Our mission extends beyond blueprints.</p>
+      <a href="#contact" class="btn btn-w">Submit a Proposal</a>
+    </div>
+    <div class="init-card rv d1">
+      <div class="eyebrow" style="margin-bottom:10px;">Flagship Initiative</div>
+      <h3>Department of Women</h3>
+      <p>Designed to dismantle barriers in the construction sector. We provide mentorship, technical training, and leadership pathways for women at every stage.</p>
+      <div class="init-big">45%</div>
+      <div class="init-lbl">Female Representation in Leadership Roles</div>
+      <ul class="init-list">
+        <li><strong>Skills</strong><span>Specialized heavy machinery and project management certification programs.</span></li>
+        <li><strong>Mentor</strong><span>Connecting junior site workers with seasoned project directors for career mapping.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="eyebrow rv" style="margin-bottom:22px;">Active Community Projects</div>
+
+  <div class="comm-grid">
+    <div class="comm-card rv">
+      <div class="comm-card-top">
+        <div class="blob" style="width:42px;height:42px;margin-bottom:0;border-radius:42% 58% 52% 48% / 48% 42% 58% 52%;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 5V11L8 14L2 11V5L8 2Z" stroke="white" stroke-width="1.2"/></svg></div>
+        <span class="s-pill g">85% Complete</span>
+      </div>
+      <h4>The Beacon Academy</h4>
+      <p>Sustainable vocational school in Khayelitsha providing free trade certifications for 200 youths annually.</p>
+    </div>
+    <div class="comm-card rv d1">
+      <div class="comm-card-top">
+        <div class="blob" style="width:42px;height:42px;margin-bottom:0;border-radius:58% 42% 38% 62% / 62% 48% 52% 38%;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="white" stroke-width="1.2"/><path d="M8 5V8L10.5 9.5" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+        <span class="s-pill m">In Planning</span>
+      </div>
+      <h4>Green Lung Park</h4>
+      <p>Transforming abandoned industrial lots into lush community parks with solar-powered lighting and water recycling.</p>
+    </div>
+    <div class="comm-card rv d2">
+      <div class="comm-card-top">
+        <div class="blob" style="width:42px;height:42px;margin-bottom:0;border-radius:48% 52% 62% 38% / 38% 62% 38% 62%;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 8C4 5.8 5.8 4 8 4C10.2 4 12 5.8 12 8" stroke="white" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="8" r="2" fill="white"/></svg></div>
+        <span class="s-pill l">Ongoing</span>
+      </div>
+      <h4>Project Wellness</h4>
+      <p>Retrofitting community centers with high-efficiency HVAC and clean water access to improve local health outcomes.</p>
+    </div>
+  </div>
+
+  <div class="partner-bar rv">
+    <div>
+      <h3>Partner with Us to Build a Stronger Future.</h3>
+      <p>We are always looking for community partners and NGOs to collaborate on impactful infrastructure projects across Southern Africa.</p>
+    </div>
+    <a href="#contact" class="btn btn-w" style="white-space:nowrap;">Submit a Proposal</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="c-left rv">
+      <div class="eyebrow">Partnerships</div>
+      <h2>Let's Build a Strategic Future Together.</h2>
+      <p>Blackleaf is actively seeking long-term collaborators. We move beyond transactional relationships to build robust architectural legacies through mutual precision and shared excellence.</p>
+      <ul class="c-details">
+        <li><span class="c-lbl">Address</span><span class="c-val">No 29 – 8th Avenue, Alexandra, Johannesburg</span></li>
+        <li><span class="c-lbl">Phone</span><span class="c-val">+27 71 228 3688</span></li>
+        <li><span class="c-lbl">Email</span><span class="c-val">Thabomokgopha84@gmail.com</span></li>
+        <li><span class="c-lbl">Reg No.</span><span class="c-val">2023/892143/07</span></li>
+      </ul>
+    </div>
+    <div class="c-form rv d1">
+      <div class="c-form-title">Propose a Partnership</div>
+      <div class="f-row">
+        <div class="f-g"><label>Full Name</label><input type="text" placeholder="Elias Nkosi"></div>
+        <div class="f-g"><label>Email Address</label><input type="email" placeholder="partner@firm.com"></div>
+      </div>
+      <div class="f-g"><label>Partnership Type</label>
+        <select>
+          <option>Strategic Partnership Proposal</option>
+          <option>Subcontractor Collaboration</option>
+          <option>NGO / Community Initiative</option>
+          <option>Government Tender</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="f-g"><label>Detailed Message</label><textarea placeholder="Describe your vision..."></textarea></div>
+      <button class="btn btn-w" style="width:100%;justify-content:center;">Submit Strategic Proposal</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band rv">
+  <h2>Ready to Build the Future?</h2>
+  <a href="#contact" class="btn btn-a">Contact Us Today</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <div class="nav-logo"><div class="nav-logo-icon"></div><span>Blackleaf</span></div>
+      <p>Setting the benchmark in industrial and commercial construction with precision engineering and a safety-first mindset.</p>
+    </div>
+    <div class="ft-col"><h5>Navigation</h5><ul><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#community">Community</a></li></ul></div>
+    <div class="ft-col"><h5>Connect</h5><ul><li><a href="#">No 29 – 8th Ave, Alexandra</a></li><li><a href="tel:+27712283688">+27 71 228 3688</a></li><li><a href="#">Thabomokgopha84@gmail.com</a></li></ul></div>
+    <div class="ft-col"><h5>Legal</h5><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Safety Audit</a></li></ul></div>
+  </div>
+  <div class="ft-btm">
+    <p>© 2024 Blackleaf Construction & Projects. All Rights Reserved.</p>
+    <span>Reg No: 2023/892143/07</span>
+  </div>
+</footer>
+
+<script>
+// ── DRAWER ──────────────────────────────
+const drawer    = document.getElementById('drawer');
+const overlay   = document.getElementById('overlay');
+const hamburger = document.getElementById('hamburger');
+const dClose    = document.getElementById('dClose');
+
+function openDrawer() {
+  drawer.classList.add('open');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+  drawer.classList.remove('open');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+hamburger.addEventListener('click', openDrawer);
+dClose.addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+document.querySelectorAll('.dlink').forEach(l => l.addEventListener('click', closeDrawer));
+
+// ── SCROLL REVEAL ───────────────────────
+const revEls = document.querySelectorAll('.rv');
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+revEls.forEach(el => revObs.observe(el));
+
+// ── ACTIVE NAV ──────────────────────────
+const sections   = document.querySelectorAll('section[id]');
+const navPills   = document.querySelectorAll('.npill');
+const drawerNavA = document.querySelectorAll('.d-nav a[href^="#"]');
+
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navPills.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + cur));
+  drawerNavA.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + cur));
+}, { passive: true });
+
+// ── CHIP FILTERS (visual) ────────────────
+document.querySelectorAll('.chips, .hero-chips-row').forEach(row => {
+  row.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      row.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+      chip.classList.add('on');
+    });
+  });
+});
+</script>
+</body>
+</html>
