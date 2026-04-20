@@ -62,9 +62,9 @@ body { background: var(--black); color: var(--white); font-family: var(--font-b)
 .d-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); }
 .d-logo-icon {
   width: 30px; height: 30px;
-  background: var(--white);
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: transparent;
 }
+.d-logo-icon img { width: 100%; height: 100%; object-fit: contain; }
 .d-logo span { font-family: var(--font-d); font-weight: 800; font-size: 0.98rem; letter-spacing: 0.14em; text-transform: uppercase; }
 
 .d-close {
@@ -136,7 +136,8 @@ nav {
 .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; }
 
 .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); }
-.nav-logo-icon { width: 30px; height: 30px; background: var(--white); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+.nav-logo-icon { width: 36px; height: 36px; background: transparent; overflow: hidden; border-radius: 4px; }
+.nav-logo-icon img { width: 100%; height: 100%; object-fit: contain; }
 .nav-logo span { font-family: var(--font-d); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.14em; text-transform: uppercase; }
 
 .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
@@ -543,7 +544,7 @@ footer { background: var(--dark); border-top: 1px solid var(--border); padding: 
 <aside class="drawer" id="drawer" role="dialog" aria-label="Navigation">
   <div class="drawer-head">
     <a href="#home" class="d-logo dlink">
-      <div class="d-logo-icon"></div>
+      <img src="asserts/Screenshot from 2026-04-17 14-47-54.png" alt="Blackleaf Logo" style="width: 30px; height: 30px;">
       <span>Blackleaf</span>
     </a>
     <button class="d-close" id="dClose" aria-label="Close">
@@ -589,7 +590,7 @@ footer { background: var(--dark); border-top: 1px solid var(--border); padding: 
       <span></span><span></span><span></span>
     </button>
     <a href="#home" class="nav-logo">
-      <div class="nav-logo-icon"></div>
+      <div class="nav-logo-icon"><img src="asserts/Screenshot from 2026-04-17 14-47-54.png" alt="Blackleaf Logo"></div>
       <span>Blackleaf</span>
     </a>
   </div>
@@ -690,18 +691,18 @@ footer { background: var(--dark); border-top: 1px solid var(--border); padding: 
     </div>
     <div class="chips">
       <div class="chip on">All</div>
-      <div class="chip">Civil</div>
-      <div class="chip">Masonry</div>
-      <div class="chip">Management</div>
+      <div class="chip">Fitouts</div>
+      <div class="chip">Interiors</div>
+      <div class="chip">Corporate</div>
     </div>
   </div>
   <div class="svc-grid">
     <div class="svc-card rv">
-      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" class="svc-img" alt="">
+      <img src="asserts/WhatsApp Image 2026-04-08 at 08.48.03.jpeg" class="svc-img" alt="Commercial pod and booth installations">
       <div class="svc-body">
-        <span class="svc-tag">01 — Civil Infrastructure</span>
-        <h3>Street Work</h3>
-        <p>Heavy-duty paving, asphalt surfacing, and civil infrastructure designed to withstand high-traffic industrial loads.</p>
+        <span class="svc-tag">01 — Commercial Fitouts</span>
+        <h3>Workspace Pod Installations</h3>
+        <p>Modern office pod systems and modular workspace solutions designed for privacy, comfort, and professional-grade acoustics in commercial environments.</p>
         <div class="svc-foot">
           <div class="rating"><svg width="12" height="12" viewBox="0 0 12 12" fill="var(--accent)"><path d="M6 1L7.5 4H11L8.5 6.5L9.5 10L6 7.5L2.5 10L3.5 6.5L1 4H4.5L6 1Z"/></svg>4.9 <span>(142 projects)</span></div>
           <a href="#contact"><button class="icon-btn"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="black" stroke-width="1.5" stroke-linecap="round"/></svg></button></a>
@@ -709,11 +710,11 @@ footer { background: var(--dark); border-top: 1px solid var(--border); padding: 
       </div>
     </div>
     <div class="svc-card rv d1">
-      <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80" class="svc-img" alt="">
+      <img src="asserts/WhatsApp Image 2026-04-08 at 08.48.03 (1).jpeg" class="svc-img" alt="Commercial kitchen and dining interior">
       <div class="svc-body">
-        <span class="svc-tag">02 — Masonry</span>
-        <h3>Brick Work</h3>
-        <p>Architectural masonry and structural bricklaying executed by master craftsmen for lasting aesthetic and structural value.</p>
+        <span class="svc-tag">02 — Interior Construction</span>
+        <h3>Commercial Interiors</h3>
+        <p>Full-scale interior build-outs including kitchens, dining halls, and communal spaces — delivered with precision finishing and modern design sensibility.</p>
         <div class="svc-foot">
           <div class="rating"><svg width="12" height="12" viewBox="0 0 12 12" fill="var(--accent)"><path d="M6 1L7.5 4H11L8.5 6.5L9.5 10L6 7.5L2.5 10L3.5 6.5L1 4H4.5L6 1Z"/></svg>4.8 <span>(89 projects)</span></div>
           <a href="#contact"><button class="icon-btn"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="black" stroke-width="1.5" stroke-linecap="round"/></svg></button></a>
@@ -721,11 +722,11 @@ footer { background: var(--dark); border-top: 1px solid var(--border); padding: 
       </div>
     </div>
     <div class="svc-card rv d2">
-      <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80" class="svc-img" alt="">
+      <img src="asserts/WhatsApp Image 2026-04-08 at 08.48.04.jpeg" class="svc-img" alt="Modern corporate lobby and reception area">
       <div class="svc-body">
-        <span class="svc-tag">03 — Project Management</span>
-        <h3>General Construction</h3>
-        <p>Full-spectrum project management and turnkey solutions leveraging our vetted network of specialized subcontractors.</p>
+        <span class="svc-tag">03 — Corporate Spaces</span>
+        <h3>Reception & Lobby Design</h3>
+        <p>High-end corporate reception areas and lobby spaces featuring modern lighting, premium materials, and architectural finishing that leaves a lasting first impression.</p>
         <div class="svc-foot">
           <div class="rating"><svg width="12" height="12" viewBox="0 0 12 12" fill="var(--accent)"><path d="M6 1L7.5 4H11L8.5 6.5L9.5 10L6 7.5L2.5 10L3.5 6.5L1 4H4.5L6 1Z"/></svg>5.0 <span>(67 projects)</span></div>
           <a href="#contact"><button class="icon-btn"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5H11M11 6.5L7.5 3M11 6.5L7.5 10" stroke="black" stroke-width="1.5" stroke-linecap="round"/></svg></button></a>
@@ -740,10 +741,10 @@ footer { background: var(--dark); border-top: 1px solid var(--border); padding: 
   <div class="tech-grid">
     <div class="tech-img-wrap rv">
       <div class="tech-main-card">
-        <img src="https://images.unsplash.com/photo-1565008576549-57569a49f95b?w=700&q=80" alt="Steel framework">
+        <img src="asserts/WhatsApp Image 2026-04-08 at 08.48.03 (2).jpeg" alt="Architectural craftsmanship and design detail">
         <div class="tech-main-info">
-          <h4>Lead Engineer on Site</h4>
-          <span>Meticulous Craftsmanship Guaranteed</span>
+          <h4>Precision Craftsmanship</h4>
+          <span>Architectural Detail & Design Excellence</span>
         </div>
         <div class="tech-float-badge">100% Safety Rating</div>
       </div>
@@ -780,27 +781,27 @@ footer { background: var(--dark); border-top: 1px solid var(--border); padding: 
   </div>
   <div class="proj-grid">
     <div class="proj-card rv">
-      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="">
-      <div class="proj-type">Industrial</div>
-      <div class="proj-body">
-        <div class="proj-meta">
-          <span class="proj-status">Completed</span>
-          <span class="proj-loc">· Cape Town, 2024</span>
-        </div>
-        <h3>Harbor Link Roadway</h3>
-        <p>Comprehensive street work expansion utilizing heavy-grade aggregates for logistical endurance.</p>
-      </div>
-    </div>
-    <div class="proj-card rv d1">
-      <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80" alt="">
+      <img src="asserts/WhatsApp Image 2026-04-08 at 08.48.03 (1).jpeg" alt="Commercial kitchen and dining interior build-out">
       <div class="proj-type">Commercial</div>
       <div class="proj-body">
         <div class="proj-meta">
           <span class="proj-status">Completed</span>
-          <span class="proj-loc">· Pretoria, 2023</span>
+          <span class="proj-loc">· Johannesburg, 2024</span>
         </div>
-        <h3>Apex Corporate Plaza</h3>
-        <p>High-spec brick work and external facade for a 12,000sqm commercial development.</p>
+        <h3>Executive Dining Hall</h3>
+        <p>Full interior build-out of a modern commercial kitchen and dining space with premium finishes and contemporary design.</p>
+      </div>
+    </div>
+    <div class="proj-card rv d1">
+      <img src="asserts/WhatsApp Image 2026-04-08 at 08.48.04.jpeg" alt="Modern corporate reception and lobby">
+      <div class="proj-type">Commercial</div>
+      <div class="proj-body">
+        <div class="proj-meta">
+          <span class="proj-status">Completed</span>
+          <span class="proj-loc">· Pretoria, 2024</span>
+        </div>
+        <h3>Corporate Reception Hub</h3>
+        <p>Premium lobby and reception area featuring modern suspended lighting, plant integration, and a sleek front-desk installation.</p>
       </div>
     </div>
   </div>
@@ -923,7 +924,7 @@ footer { background: var(--dark); border-top: 1px solid var(--border); padding: 
 <footer>
   <div class="ft-grid">
     <div class="ft-brand">
-      <div class="nav-logo"><div class="nav-logo-icon"></div><span>Blackleaf</span></div>
+      <div class="nav-logo"><div class="nav-logo-icon"><img src="asserts/Screenshot from 2026-04-17 14-47-54.png" alt="Blackleaf Logo"></div><span>Blackleaf</span></div>
       <p>Setting the benchmark in industrial and commercial construction with precision engineering and a safety-first mindset.</p>
     </div>
     <div class="ft-col"><h5>Navigation</h5><ul><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#community">Community</a></li></ul></div>
